@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون پودمان ۲ دانش فنی پایه مکانیک خودرو - هنرستان فن آوران خیرآباد</title>
+  <!-- فونت فارسی وزیرمتن از Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            vazir: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* انیمیشن نرم برای تغییر صفحات */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* استایل انتخاب گزینه */
+    .option-card input:checked + div {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .option-card input:checked + div .opt-badge {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    /* اسکرول‌بار مرتب */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- هدر اصلی -->
+  <header class="bg-gradient-to-l from-brand-900 via-brand-800 to-slate-900 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- آیکون مهندسی مکانیک / چرخ‌دنده -->
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 border border-white/20">
+          <svg class="w-6 h-6 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold truncate">آزمون پودمان ۲ دانش فنی پایه مکانیک خودرو</h1>
+          <p class="text-xs text-blue-200 truncate">هنرستان فن آوران خیرآباد | ایمنی و بهداشت کاربردی</p>
+        </div>
+      </div>
+
+      <!-- دکمه ورود دبیر (فقط در صفحه ورود نمایش داده می‌شود) -->
+      <button id="headerTeacherBtn" onclick="openTeacherLogin()" class="shrink-0 bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-medium px-3 py-2 rounded-xl border border-white/25 flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+        <span>پنل دبیر</span>
+      </button>
+
+      <!-- نمایشگر تایمر در صفحه آزمون -->
+      <div id="headerTimer" class="hidden shrink-0 bg-slate-950/60 border border-blue-400/40 px-3 py-1.5 rounded-xl flex items-center gap-2">
+        <svg class="w-4 h-4 text-amber-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span id="timerDisplay" class="font-mono text-base sm:text-lg font-bold tracking-wider text-amber-300">30:00</span>
+      </div>
+    </div>
+    <!-- نوار پیشرفت آزمون -->
+    <div id="examProgressWrapper" class="hidden w-full bg-slate-800 h-1.5">
+      <div id="examProgressBar" class="bg-gradient-to-l from-cyan-400 to-blue-500 h-1.5 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ۱. صفحه ورود دانش‌آموز -->
+    <section id="loginView" class="fade-in">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden max-w-xl mx-auto">
+        <div class="bg-gradient-to-br from-brand-600 to-brand-800 p-6 sm:p-8 text-white text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 mb-4">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">ورود به جلسه آزمون آنلاین</h2>
+          <p class="text-blue-100 text-sm mt-2">پودمان ۲: ایمنی و بهداشت کاربردی | ۱۵ سوال تستی (۱۵ نمره)</p>
+        </div>
+
+        <form id="startExamForm" onsubmit="handleStartExam(event)" class="p-6 sm:p-8 space-y-5">
+          <!-- نام و نام خانوادگی -->
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-700 mb-2">نام و نام خانوادگی دانش‌آموز</label>
+            <input type="text" id="studentName" required placeholder="مثال: علی محمدی"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-base bg-slate-50 focus:bg-white">
+          </div>
+
+          <!-- انتخاب کلاس -->
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-2">کلاس خود را انتخاب کنید</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="studentClass" value="101" class="sr-only" required checked>
+                <div class="p-4 rounded-2xl border-2 border-slate-200 text-center transition hover:border-brand-400">
+                  <div class="font-extrabold text-lg text-slate-800">کلاس ۱۰۱</div>
+                  <div class="text-xs text-slate-500 mt-0.5">مکانیک خودرو</div>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="studentClass" value="102" class="sr-only" required>
+                <div class="p-4 rounded-2xl border-2 border-slate-200 text-center transition hover:border-brand-400">
+                  <div class="font-extrabold text-lg text-slate-800">کلاس ۱۰۲</div>
+                  <div class="text-xs text-slate-500 mt-0.5">مکانیک خودرو</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- راهنمای کوتاه -->
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-sm text-brand-900 space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              تذکرات مهم پیش از شروع:
+            </div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1 pr-1">
+              <li>تعداد سوالات: <strong>۱۵ سوال ۴ گزینه‌ای</strong> (بارم کل: ۱۵ نمره)</li>
+              <li>مدت زمان پاسخ‌دهی: <strong>۳۰ دقیقه</strong> (با اتمام زمان، آزمون خودکار ثبت می‌شود)</li>
+              <li>بلافاصله پس از ثبت نهایی، نمره شما نمایش داده می‌شود.</li>
+            </ul>
+          </div>
+
+          <!-- دکمه شروع -->
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-l from-brand-700 to-brand-600 hover:from-brand-800 hover:to-brand-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-brand-600/30 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>شروع آزمون (مدت: ۳۰ دقیقه)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ۲. صفحه آزمون -->
+    <section id="examView" class="hidden fade-in space-y-5">
+      <!-- کارت مشخصات دانش‌آموز -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center text-lg">
+            <span id="studentAvatar">د</span>
+          </div>
+          <div>
+            <div id="displayStudentName" class="font-bold text-slate-800 text-sm sm:text-base">-</div>
+            <div id="displayStudentClass" class="text-xs text-slate-500 font-medium">کلاس -</div>
+          </div>
+        </div>
+        <div class="bg-slate-100 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700">
+          پاسخ داده‌شده: <span id="answeredCount" class="text-brand-700">۰</span> از ۱۵
+        </div>
+      </div>
+
+      <!-- لیست سوالات -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- دکمه ثبت نهایی -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 text-center space-y-3">
+        <p id="submitHintText" class="text-sm text-slate-600">پس از اطمینان از پاسخ همه سوالات، دکمه زیر را لمس کنید.</p>
+        <button id="submitExamBtn" onclick="confirmSubmitExam()" class="w-full sm:w-auto sm:px-12 py-4 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-600/25 active:scale-95 transition">
+          ثبت نهایی و مشاهده نمره
+        </button>
+      </div>
+    </section>
+
+    <!-- ۳. صفحه نتیجه دانش‌آموز -->
+    <section id="resultView" class="hidden fade-in">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden max-w-xl mx-auto text-center">
+        <div class="bg-gradient-to-br from-emerald-600 to-brand-700 p-8 text-white">
+          <div class="w-20 h-20 mx-auto rounded-full bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center mb-4">
+            <svg class="w-11 h-11 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-extrabold">آزمون شما با موفقیت ثبت شد!</h2>
+          <p id="resultStudentMeta" class="text-emerald-100 text-sm mt-2">-</p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- نمایش نمره بزرگ -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl py-6 px-4">
+            <div class="text-sm font-bold text-slate-500 mb-1">نمره نهایی شما</div>
+            <div class="text-5xl sm:text-6xl font-black text-brand-700 tracking-tight">
+              <span id="resultScore">0</span>
+              <span class="text-2xl font-bold text-slate-400"> / ۱۵</span>
+            </div>
+            <p id="resultFeedback" class="text-sm font-semibold text-emerald-700 mt-3">-</p>
+          </div>
+
+          <!-- آمار ریز -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+              <div id="resultCorrect" class="text-2xl font-extrabold text-emerald-700">0</div>
+              <div class="text-xs font-bold text-emerald-800 mt-0.5">پاسخ صحیح</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+              <div id="resultWrong" class="text-2xl font-extrabold text-rose-700">0</div>
+              <div class="text-xs font-bold text-rose-800 mt-0.5">پاسخ غلط</div>
+            </div>
+            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3">
+              <div id="resultUnanswered" class="text-2xl font-extrabold text-slate-700">0</div>
+              <div class="text-xs font-bold text-slate-600 mt-0.5">بی‌پاسخ</div>
+            </div>
+          </div>
+
+          <div id="saveStatusBanner" class="text-xs sm:text-sm py-2.5 px-4 rounded-xl bg-blue-50 text-brand-800 border border-blue-200 font-medium">
+            در حال ذخیره اطلاعات...
+          </div>
+
+          <!-- دکمه‌های ارسال و دریافت گزارش نتیجه -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="window.copyResultText()" class="w-full py-3 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span>کپی متن نتیجه برای ارسال به دبیر</span>
+            </button>
+            <button type="button" onclick="window.downloadResultTxt()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span>دانلود فایل گزارش (TXT)</span>
+            </button>
+          </div>
+          <div id="copyFeedbackBanner" class="hidden text-xs sm:text-sm py-2 px-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+            متن نتیجه با موفقیت در حافظه (کلیپ‌بورد) کپی شد ✓
+          </div>
+
+          <button onclick="resetToHome()" class="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold transition">
+            بازگشت به صفحه اصلی
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۴. پنل مدیریت دبیر -->
+    <section id="teacherView" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">پنل مدیریت دبیر</h2>
+          <p class="text-xs sm:text-sm text-slate-500">مشاهده زنده نتایج آزمون پودمان ۲ (کلاس ۱۰۱ و ۱۰۲)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            خروجی اکسل / CSV
+          </button>
+          <button onclick="resetToHome()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">
+            خروج از پنل
+          </button>
+        </div>
+      </div>
+
+      <!-- کارت‌های آمار کلی -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">کل شرکت‌کنندگان</div>
+          <div id="statTotal" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">میانگین کل</div>
+          <div id="statAvgAll" class="text-2xl font-black text-brand-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-blue-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-brand-600">میانگین کلاس ۱۰۱</div>
+          <div id="statAvg101" class="text-2xl font-black text-brand-800 mt-1">0</div>
+          <div id="statCount101" class="text-[11px] text-slate-500">0 نفر</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-indigo-600">میانگین کلاس ۱۰۲</div>
+          <div id="statAvg102" class="text-2xl font-black text-indigo-800 mt-1">0</div>
+          <div id="statCount102" class="text-[11px] text-slate-500">0 نفر</div>
+        </div>
+      </div>
+
+      <!-- فیلتر کلاس -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button onclick="setClassFilter('all')" id="filterAll" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm">همه کلاس‌ها</button>
+        <button onclick="setClassFilter('101')" id="filter101" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">کلاس ۱۰۱</button>
+        <button onclick="setClassFilter('102')" id="filter102" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">کلاس ۱۰۲</button>
+      </div>
+
+      <!-- جدول نتایج -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs">
+              <tr>
+                <th class="py-3.5 px-4 font-bold">ردیف</th>
+                <th class="py-3.5 px-4 font-bold">نام و نام خانوادگی</th>
+                <th class="py-3.5 px-4 font-bold text-center">کلاس</th>
+                <th class="py-3.5 px-4 font-bold text-center">نمره (از ۱۵)</th>
+                <th class="py-3.5 px-4 font-bold">تاریخ و ساعت</th>
+                <th class="py-3.5 px-4 font-bold text-center">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="submissionsTableBody" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="6" class="py-10 text-center text-slate-400">در حال دریافت اطلاعات...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فوتر -->
+  <footer class="text-center text-xs text-slate-400 py-4 px-4">
+    هنرستان فن آوران خیرآباد • گروه مکانیک خودرو • آزمون پودمان ۲
+  </footer>
+
+  <!-- ==================== مودال‌ها (بدون استفاده از alert یا confirm) ==================== -->
+
+  <!-- مودال رمز عبور دبیر -->
+  <div id="teacherLoginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 fade-in">
+      <h3 class="text-lg font-extrabold text-slate-800 mb-3">ورود به پنل دبیر</h3>
+      <input type="password" id="teacherPasswordInput" placeholder="رمز عبور را وارد کنید"
+        class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brand-600 outline-none text-center font-mono text-lg mb-2"
+        onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+      <p id="teacherLoginError" class="hidden text-xs text-rose-600 font-bold mb-3 text-center">رمز عبور اشتباه است!</p>
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button onclick="verifyTeacherPassword()" class="py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm">ورود</button>
+        <button onclick="closeModal('teacherLoginModal')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تایید ثبت نهایی آزمون -->
+  <div id="confirmSubmitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-800">آیا از ثبت نهایی مطمئن هستید؟</h3>
+      <p id="confirmSubmitMessage" class="text-sm text-slate-600 mt-2 mb-5">پس از ثبت نهایی امکان تغییر پاسخ‌ها وجود ندارد.</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeModal('confirmSubmitModal'); finalizeExam(false);" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">بله، ثبت کن</button>
+        <button onclick="closeModal('confirmSubmitModal')" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">بازگشت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال مشاهده جزئیات پاسخ‌های یک دانش‌آموز -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in">
+      <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="detailModalTitle" class="font-extrabold text-slate-800 text-base sm:text-lg">جزئیات پاسخ‌ها</h3>
+          <p id="detailModalSub" class="text-xs text-slate-500 mt-0.5">-</p>
+        </div>
+        <button onclick="closeModal('detailModal')" class="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div id="detailModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- اسکریپت اصلی (ذخیره‌سازی محلی با localStorage بدون نیاز به دیتابیس خارجی) -->
+  <script>
+    const STORAGE_KEY = 'azmoon_podman2_results';
+    let allSubmissionsCache = [];
+    let currentFilter = 'all';
+    let lastSubmittedRecord = null;
+
+    // رمز عبور مخفی پنل دبیر
+    const TEACHER_PASSWORD = "1383";
+
+    // ==================== بانک سوالات پودمان ۲ (ایمنی و بهداشت کاربردی) ====================
+    // توزیع کلید پاسخ‌ها در هر دو کلاس دقیقاً متوازن است: ۴ الف، ۴ ب، ۴ ج، ۳ د
+    const OPT_LABELS = ['الف', 'ب', 'ج', 'د'];
+
+    const QUESTION_BANK = {
+      "101": [
+        // 1 -> ج (2)
+        {
+          q: "کدام نوع کپسول آتش‌نشانی برای مهار آتش‌سوزی ناشی از تجهیزات برقی و الکترونیکی (کلاس C) مناسب‌تر است و کمترین آسیب را به قطعات می‌زند؟",
+          options: ["کپسول آب و گاز", "کپسول کف (فوم)", "کپسول دی‌اکسید کربن (CO₂)", "کپسول آب تحت فشار"],
+          answer: 2
+        },
+        // 2 -> د (3)
+        {
+          q: "چرا نگهداری پارچه‌های تنظیف آغشته به روغن و سوخت در گوشه‌های بسته و بدون تهویه کارگاه بسیار خطرناک است؟",
+          options: ["باعث زنگ‌زدن دیوارهای کارگاه می‌شوند", "فقط بوی نامطبوع ایجاد می‌کنند", "باعث از کار افتادن سیستم برق کارگاه می‌شوند", "امکان آتش‌سوزی خودبه‌خودی (احتراق خودبه‌خودی) بر اثر اکسید شدن وجود دارد"],
+          answer: 3
+        },
+        // 3 -> الف (0)
+        {
+          q: "در برگه اطلاعات حفاظت و ایمنی مواد (MSDS)، کدام مورد زیر معمولاً درج نمی‌شود؟",
+          options: ["قیمت فروش و شرایط گارانتی ماده", "خطرات اشتعال و انفجار ماده", "کمک‌های اولیه در صورت تماس با ماده", "نحوه صحیح نگهداری و دفع پسماند ماده"],
+          answer: 0
+        },
+        // 4 -> ب (1)
+        {
+          q: "مهم‌ترین وظیفه سیستم تهویه و اگزوز فن کارگاهی در تعمیرگاه مکانیک خودرو چیست؟",
+          options: ["افزایش دمای محیط در زمستان", "خارج کردن گازهای سمی اگزوز و بخارات حلال‌ها و تأمین هوای تازه", "کاهش صدای موتور خودرو", "خشک کردن سریع قطعات شسته‌شده"],
+          answer: 1
+        },
+        // 5 -> ج (2)
+        {
+          q: "در استفاده از جک‌های بالابر هیدرولیکی و خرک ایمنی، کدام اقدام از نظر ایمنی کار الزامی است؟",
+          options: ["تکیه کردن خودرو فقط روی جک هیدرولیک", "قرار دادن جک روی سطح شیب‌دار", "قرار دادن خرک ایمنی زیر نقاط استاندارد شاسی پس از بالا بردن خودرو", "بالا بردن خودرو در حالی که موتور روشن و در دنده است"],
+          answer: 2
+        },
+        // 6 -> الف (0)
+        {
+          q: "آتش‌سوزی ناشی از چوب، کاغذ، لاستیک و پارچه در کدام کلاس (رده) آتش‌سوزی قرار می‌گیرد؟",
+          options: ["کلاس A", "کلاس B", "کلاس C", "کلاس D"],
+          answer: 0
+        },
+        // 7 -> د (3)
+        {
+          q: "هنگام کار با دستگاه سنگ سنباده رومیزی، فاصله مناسب بین «تکیه‌گاه قطعه کار» و سطح سنگ چرخان چقدر باید باشد؟",
+          options: ["حدود ۱۰ میلی‌متر", "حدود ۲۰ میلی‌متر", "بدون فاصله (کاملاً چسبیده به سنگ)", "حداکثر ۲ تا ۳ میلی‌متر"],
+          answer: 3
+        },
+        // 8 -> ج (2)
+        {
+          q: "کدام گزینه از اصول صحیح ارگونومی هنگام بلند کردن اجسام سنگین در کارگاه است؟",
+          options: ["خم کردن کمر و صاف نگه داشتن زانوها", "چرخاندن ناگهانی تنه هنگام بلند کردن بار", "خم کردن زانوها، صاف نگه داشتن کمر و نزدیک کردن بار به بدن", "دور نگه داشتن بار از بدن برای حفظ تعادل"],
+          answer: 2
+        },
+        // 9 -> ب (1)
+        {
+          q: "خطر اصلی استفاده از هوای فشرده (کمپرسور پنوماتیک) برای تمیز کردن لباس یا گردوغبار روی پوست چیست؟",
+          options: ["خیس شدن لباس کار", "نفوذ هوا یا ذرات به زیر پوست و ورود حباب هوا به جریان خون", "کاهش فشار باد لاستیک‌ها", "سرد شدن محیط کارگاه"],
+          answer: 1
+        },
+        // 10 -> د (3)
+        {
+          q: "هنگام کار با دستگاه جوشکاری برق، محافظت از چشم در برابر اشعه‌های مضر قوس الکتریکی با کدام وسیله انجام می‌شود؟",
+          options: ["عینک آفتابی معمولی", "عینک ایمنی بی‌رنگ تراشکاری", "دستمال مرطوب", "ماسک یا شیشه تیره مخصوص جوشکاری"],
+          answer: 3
+        },
+        // 11 -> الف (0)
+        {
+          q: "کدام عامل در محیط تعمیرگاه جزء «عوامل زیان‌آور فیزیکی» محسوب می‌شود؟",
+          options: ["سر و صدای بلند و ارتعاش بکس بادی", "بخارات بنزین", "اسید باتری", "روغن موتور سوخته"],
+          answer: 0
+        },
+        // 12 -> ج (2)
+        {
+          q: "چرا نباید از دستکش نخی یا چرمی گشاد هنگام کار با دستگاه‌های دوار مانند دریل ستونی و سنگ سنباده استفاده کرد؟",
+          options: ["باعث کثیف شدن قطعه کار می‌شود", "دقت اندازه‌گیری را کاهش می‌دهد", "احتمال گیر کردن دستکش به قطعه چرخان و کشیده شدن دست وجود دارد", "باعث گرم شدن بیش از حد دستگاه می‌شود"],
+          answer: 2
+        },
+        // 13 -> ب (1)
+        {
+          q: "در استفاده از پرس هیدرولیک کارگاهی، کدام مورد نشانه رعایت کامل ایمنی است؟",
+          options: ["ایستادن مستقیم در راستای پرتاب احتمالی قطعات", "استفاده از تکیه‌گاه‌های استاندارد، قرار دادن شفت در مرکز و استفاده از عینک ایمنی", "استفاده از آچار تخت به‌عنوان تکیه‌گاه زیر پرس", "وارد کردن فشار بیش از حد ظرفیت مجاز پرس"],
+          answer: 1
+        },
+        // 14 -> الف (0)
+        {
+          q: "هنگام استفاده از چراغ سیار در داخل چاله سرویس یا زیر خودرو، استفاده از چه نوع چراغی ایمن‌تر است؟",
+          options: ["چراغ ولتاژ پایین (۱۲ یا ۲۴ ولت) با حفاظ شیشه‌ای و توری ضدضربه", "چراغ با سیم زخمی و بدون محافظ", "چراغ رومیزی خانگی با لامپ رشته‌ای", "چراغی که با دوشاخه غیراستاندارد به پریز وصل شود"],
+          answer: 0
+        },
+        // 15 -> ب (1) [تحلیلی]
+        {
+          q: "در یک تعمیرگاه، کارگری برای تمیز کردن لکه روغن اطراف یک موتور داغ از بنزین استفاده می‌کند و همزمان در چند متری او جوشکاری انجام می‌شود. بر اساس اصول ایمنی پودمان ۲، در صورت بروز حریق ناشی از این بنزین، کدام دو خطای ایمنی همزمان رخ داده و کدام کپسول به‌هیچ‌وجه نباید استفاده شود؟",
+          options: [
+            "استفاده نکردن از دستکش؛ نباید از کپسول CO₂ استفاده کرد",
+            "استفاده از حلال اشتعال‌پذیر کنار منبع جرقه؛ نباید از کپسول آب استفاده کرد",
+            "روشن بودن تهویه کارگاه؛ نباید از کپسول پودر و گاز استفاده کرد",
+            "نبودن خرک ایمنی؛ نباید از کپسول فوم استفاده کرد"
+          ],
+          answer: 1
+        }
+      ],
+      "102": [
+        // 1 -> ج (2)
+        {
+          q: "آتش‌سوزی ناشی از مایعات قابل اشتعال مانند بنزین، گازوئیل و روغن در کدام کلاس آتش‌سوزی قرار می‌گیرد؟",
+          options: ["کلاس A", "کلاس C", "کلاس B", "کلاس D"],
+          answer: 2
+        },
+        // 2 -> الف (0)
+        {
+          q: "چرا در هنگام تخلیه آب و هوای فشرده از شیر زیر مخزن کمپرسور باد، باید به خروج رطوبت توجه کرد؟",
+          options: ["تا مخزن از داخل زنگ نزند و فشار آن ایمن باقی بماند", "تا دمای باد خروجی بیشتر شود", "تا مصرف برق کمپرسور افزایش یابد", "تا روغن داخل موتور خشک شود"],
+          answer: 0
+        },
+        // 3 -> د (3)
+        {
+          q: "در جعبه کمک‌های اولیه کارگاه، مهم‌ترین اقدام فوری در صورت پاشیدن اسید باتری به چشم دانش‌آموز چیست؟",
+          options: ["مالیدن چشم با دستمال خشک", "بستن چشم با باند استریل بدون شست‌وشو", "ریختن روغن تمیز در چشم", "شست‌وشوی مداوم چشم با آب فراوان و مراجعه فوری به پزشک"],
+          answer: 3
+        },
+        // 4 -> ب (1)
+        {
+          q: "کدام یک از موارد زیر جزء «آلودگی‌های شیمیایی» در محیط تعمیرگاه خودرو محسوب می‌شود؟",
+          options: ["نور شدید دستگاه جوش", "گاز مونوکسید کربن (CO) ناشی از اگزوز خودرو", "صدای بلند بکس بادی", "لرزش دستگاه سنگ فرز"],
+          answer: 1
+        },
+        // 5 -> الف (0)
+        {
+          q: "هدف اصلی از تدوین و نصب برگه MSDS در کنار قفسه مواد شیمیایی کارگاه چیست؟",
+          options: ["آگاهی از روش‌های ایمنی کار، خطرات و کمک‌های اولیه مربوط به هر ماده", "ثبت تاریخ تولید خودروها", "ثبت نام دانش‌آموزان در کارگاه", "تعیین برنامه زمانی تعویض روغن"],
+          answer: 0
+        },
+        // 6 -> ج (2)
+        {
+          q: "هنگام استفاده از گیره رومیزی در کارگاه، کدام رفتار خطرناک و غیرایمن است؟",
+          options: ["قرار دادن قطعه در وسط فک‌های گیره", "استفاده از فک محافظ آلومینیومی برای قطعات نرم", "استفاده از لوله بلند روی دسته گیره یا چکش زدن به دسته آن", "تمیز کردن براده‌ها از روی گیره پس از اتمام کار"],
+          answer: 2
+        },
+        // 7 -> د (3)
+        {
+          q: "کدام کپسول آتش‌نشانی با داشتن مکانیزم «خنک‌کنندگی» برای مهار آتش‌سوزی مواد جامد معمولی (کلاس A) مناسب است؟",
+          options: ["کپسول هالوژنه", "کپسول شن خشک", "کپسول CO₂ در فضای باز بادی", "کپسول آب و گاز"],
+          answer: 3
+        },
+        // 8 -> ب (1)
+        {
+          q: "هنگام کار با سنگ فرز دستی، استفاده از کدام مورد برای جلوگیری از آسیب به چشم و صورت ضروری است؟",
+          options: ["کلاه پارچه‌ای", "عینک ایمنی و محافظ صورت (شیلد) همراه با حفاظ فلزی دستگاه", "باز کردن حفاظ فلزی دستگاه برای دید بهتر", "قرار دادن صفحه برش مخصوص چوب روی سنگ فرز"],
+          answer: 1
+        },
+        // 9 -> الف (0)
+        {
+          q: "برای جلوگیری از سر خوردن و سقوط تکنسین در کارگاه، در صورت ریختن روغن روی کف کارگاه چه باید کرد؟",
+          options: ["بلافاصله با مواد جاذب (مانند خاک اره یا پودر مخصوص) و طی کشیدن تمیز شود", "روی آن فقط یک تکه کاغذ بگذاریم تا دیده شود", "منتظر بمانیم تا خودش خشک شود", "روی آن آب معمولی بریزیم تا رقیق شود"],
+          answer: 0
+        },
+        // 10 -> ج (2)
+        {
+          q: "در کار با تجهیزات شست‌وشوی قطعات، کدام نکته ایمنی اهمیت بیشتری دارد؟",
+          options: ["استفاده از بنزین به جای حلال ایمن در کنار شعله", "شست‌وشوی قطعات داغ با حلال‌های بسیار فرّار", "استفاده از دستکش مقاوم در برابر حلال، عینک ایمنی و تهویه مناسب", "استنشاق بخارات حلال برای تشخیص نوع آن"],
+          answer: 2
+        },
+        // 11 -> ب (1)
+        {
+          q: "چرا در استفاده از ترانس جوشکاری برق و جوشکاری گاز باید کپسول‌های گاز اکسیژن و استیلن را به‌صورت عمودی و با زنجیر ایمنی مهار کرد؟",
+          options: ["برای زیباتر شدن محیط کارگاه", "برای جلوگیری از واژگونی، شکستن شیر کپسول و خطر انفجار", "برای کاهش حجم گاز داخل کپسول", "تا گازها داخل کپسول با هم مخلوط شوند"],
+          answer: 1
+        },
+        // 12 -> د (3)
+        {
+          q: "استفاده از گریس‌پمپ دستی و کار با گریس در کارگاه مستلزم رعایت کدام نکته بهداشتی است؟",
+          options: ["تمیز کردن دست‌ها با بنزین بعد از کار", "مالیدن گریس به دست برای نرم شدن پوست", "غذا خوردن با دست آغشته به گریس", "استفاده از دستکش مناسب و شستن دست‌ها با آب و صابون پس از اتمام کار"],
+          answer: 3
+        },
+        // 13 -> الف (0)
+        {
+          q: "کدام یک از خطرات زیر ناشی از رعایت نکردن ارگونومی و کار مداوم در وضعیت نامناسب بدنی در تعمیرگاه است؟",
+          options: ["دردهای مزمن کمر، گردن و آسیب به ستون فقرات و مفاصل", "برق‌گرفتگی", "سوختگی با اسید", "کاهش شنوایی"],
+          answer: 0
+        },
+        // 14 -> ب (1)
+        {
+          q: "در کار با ابزارهای عمومی مانند آچار و پیچ‌گوشتی، کدام مورد احتمال آسیب به دست مکانیک را افزایش می‌دهد؟",
+          options: ["کشیدن آچار به سمت خود به‌جای هل دادن", "استفاده از آچار آغشته به روغن یا استفاده از پیچ‌گوشتی به‌عنوان قلم", "انتخاب آچار دقیقاً هم‌اندازه مهره", "تمیز نگه داشتن ابزارها پس از کار"],
+          answer: 1
+        },
+        // 15 -> ج (2) [تحلیلی]
+        {
+          q: "مکانیکی برای تعویض پیچ‌های زنگ‌زده زیر خودرویی که فقط روی یک جک هیدرولیکی در کف مرطوب قرار دارد، از سنگ فرز دستی با صفحه بدون حفاظ و یک چراغ سیار ۲۲۰ ولت با سیم زخمی استفاده می‌کند. بر اساس اصول ایمنی پودمان ۲، در این وضعیت به‌ترتیب کدام مجموعه از خطرات به‌صورت همزمان او را تهدید می‌کند؟",
+          options: [
+            "مسمومیت با گاز مونوکسید کربن، احتراق خودبه‌خودی پارچه‌ها و آسیب به ستون فقرات",
+            "نفوذ هوای فشرده به زیر پوست، زنگ‌زدگی مخزن کمپرسور و سوختگی با اسید باتری",
+            "برق‌گرفتگی در اثر نشتی جریان، پرتاب ترکش صفحه فرز و سقوط ناگهانی خودرو",
+            "کاهش شنوایی در اثر ارتعاش، خوردگی فک‌های گیره رومیزی و بخارات حلال شست‌وشو"
+          ],
+          answer: 2
+        }
+      ]
+    };
+
+    // ==================== متغیرهای وضعیت آزمون ====================
+    let examState = {
+      studentName: "",
+      studentClass: "101",
+      answers: {}, // { index: optionIndex }
+      timerInterval: null,
+      secondsRemaining: 30 * 60,
+      submitted: false
+    };
+
+    // ==================== توابع ذخیره‌سازی محلی (localStorage) ====================
+    function loadSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        parsed.sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
+        return parsed;
+      } catch (err) {
+        console.error("Error reading localStorage:", err);
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        return true;
+      } catch (err) {
+        console.error("Error saving to localStorage:", err);
+        return false;
+      }
+    }
+
+    // تبدیل اعداد انگلیسی به فارسی
+    function toFaDigits(str) {
+      return String(str).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    // ==================== جابه‌جایی بین نماها ====================
+    function showView(viewId) {
+      ['loginView', 'examView', 'resultView', 'teacherView'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const headerTeacherBtn = document.getElementById('headerTeacherBtn');
+      const headerTimer = document.getElementById('headerTimer');
+      const progressWrapper = document.getElementById('examProgressWrapper');
+
+      if (viewId === 'examView') {
+        headerTeacherBtn.classList.add('hidden');
+        headerTimer.classList.remove('hidden');
+        progressWrapper.classList.remove('hidden');
+      } else {
+        headerTimer.classList.add('hidden');
+        progressWrapper.classList.add('hidden');
+        if (viewId === 'loginView') headerTeacherBtn.classList.remove('hidden');
+        else headerTeacherBtn.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== شروع آزمون ====================
+    window.handleStartExam = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.querySelector('input[name="studentClass"]:checked')?.value || "101";
+      if (!name) return;
+
+      examState.studentName = name;
+      examState.studentClass = cls;
+      examState.answers = {};
+      examState.submitted = false;
+      examState.secondsRemaining = 30 * 60;
+
+      document.getElementById('displayStudentName').textContent = name;
+      document.getElementById('displayStudentClass').textContent = `کلاس ${toFaDigits(cls)} مکانیک خودرو`;
+      document.getElementById('studentAvatar').textContent = name.charAt(0);
+      document.getElementById('answeredCount').textContent = "۰";
+      document.getElementById('examProgressBar').style.width = "0%";
+
+      renderQuestions();
+      showView('examView');
+      startTimer();
+    };
+
+    // رندر سوالات کلاس انتخاب‌شده
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const questions = QUESTION_BANK[examState.studentClass];
+      container.innerHTML = questions.map((item, qIdx) => {
+        const optsHtml = item.options.map((optText, oIdx) => `
+          <label class="option-card cursor-pointer block">
+            <input type="radio" name="q_${qIdx}" value="${oIdx}" class="sr-only" onchange="window.selectAnswer(${qIdx}, ${oIdx})">
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 transition active:scale-[0.99]">
+              <span class="opt-badge w-7 h-7 rounded-lg border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition">
+                ${OPT_LABELS[oIdx]}
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${optText}</span>
+            </div>
+          </label>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-start gap-3 mb-4">
+              <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-800 font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${toFaDigits(qIdx + 1)}
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-7">${item.q}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ثبت انتخاب دانش‌آموز
+    window.selectAnswer = function(qIdx, oIdx) {
+      examState.answers[qIdx] = oIdx;
+      const count = Object.keys(examState.answers).length;
+      document.getElementById('answeredCount').textContent = toFaDigits(count);
+      document.getElementById('examProgressBar').style.width = `${(count / 15) * 100}%`;
+    };
+
+    // ==================== تایمر معکوس ۳۰ دقیقه‌ای ====================
+    function startTimer() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      updateTimerUI();
+      examState.timerInterval = setInterval(() => {
+        examState.secondsRemaining--;
+        updateTimerUI();
+        if (examState.secondsRemaining <= 0) {
+          clearInterval(examState.timerInterval);
+          finalizeExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(examState.secondsRemaining / 60);
+      const s = examState.secondsRemaining % 60;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (examState.secondsRemaining <= 180) {
+        display.classList.remove('text-amber-300');
+        display.classList.add('text-rose-400');
+      } else {
+        display.classList.add('text-amber-300');
+        display.classList.remove('text-rose-400');
+      }
+    }
+
+    // ==================== ثبت نهایی آزمون ====================
+    window.confirmSubmitExam = function() {
+      const answered = Object.keys(examState.answers).length;
+      const msg = document.getElementById('confirmSubmitMessage');
+      if (answered < 15) {
+        msg.textContent = `شما به ${toFaDigits(answered)} سوال از ۱۵ سوال پاسخ داده‌اید (${toFaDigits(15 - answered)} سوال بی‌پاسخ مانده). آیا مایل به ثبت نهایی هستید؟`;
+      } else {
+        msg.textContent = "شما به همه ۱۵ سوال پاسخ داده‌اید. پس از ثبت نهایی امکان تغییر پاسخ‌ها وجود ندارد.";
+      }
+      document.getElementById('confirmSubmitModal').classList.remove('hidden');
+    };
+
+    window.finalizeExam = async function(isAuto) {
+      if (examState.submitted) return;
+      examState.submitted = true;
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+
+      const questions = QUESTION_BANK[examState.studentClass];
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const answersArray = [];
+
+      questions.forEach((q, idx) => {
+        const chosen = examState.answers[idx];
+        if (chosen === undefined) {
+          unanswered++;
+          answersArray.push(-1);
+        } else {
+          answersArray.push(chosen);
+          if (chosen === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      // نمایش نتیجه در صفحه
+      document.getElementById('resultScore').textContent = toFaDigits(correct);
+      document.getElementById('resultCorrect').textContent = toFaDigits(correct);
+      document.getElementById('resultWrong').textContent = toFaDigits(wrong);
+      document.getElementById('resultUnanswered').textContent = toFaDigits(unanswered);
+      document.getElementById('resultStudentMeta').textContent = `${examState.studentName} | کلاس ${toFaDigits(examState.studentClass)}${isAuto ? ' (ثبت خودکار با پایان زمان)' : ''}`;
+
+      const feedback = document.getElementById('resultFeedback');
+      if (correct >= 13) feedback.textContent = "عالی! تسلط بسیار خوبی بر مباحث پودمان ۲ دارید.";
+      else if (correct >= 10) feedback.textContent = "خوب بود! با مرور جزئی نکات ایمنی می‌توانید نمره کامل بگیرید.";
+      else feedback.textContent = "تلاش خوبی بود؛ پیشنهاد می‌شود مباحث ایمنی و بهداشت کارگاه را دوباره مطالعه کنید.";
+
+      showView('resultView');
+
+      // ساخت رکورد نتیجه
+      const record = {
+        id: 'res_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        studentName: examState.studentName,
+        studentClass: examState.studentClass,
+        score: correct,
+        correctCount: correct,
+        wrongCount: wrong,
+        unansweredCount: unanswered,
+        answers: answersArray,
+        isAutoSubmitted: Boolean(isAuto),
+        submittedAtMs: Date.now(),
+        submittedAtText: new Date().toLocaleString('fa-IR')
+      };
+      lastSubmittedRecord = record;
+
+      // پنهان کردن بنر کپی از آزمون قبلی
+      document.getElementById('copyFeedbackBanner').classList.add('hidden');
+
+      // ذخیره فوری در localStorage
+      const existing = loadSubmissions();
+      existing.unshift(record);
+      allSubmissionsCache = existing;
+      const savedOk = saveSubmissions(existing);
+
+      const banner = document.getElementById('saveStatusBanner');
+      if (savedOk) {
+        banner.textContent = "نتیجه شما با موفقیت در حافظه مرورگر (پنل دبیر) ثبت و ذخیره شد ✓";
+        banner.className = "text-xs sm:text-sm py-2.5 px-4 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium";
+      } else {
+        banner.textContent = "ذخیره‌سازی خودکار در مرورگر انجام نشد؛ لطفاً از دکمه‌های کپی یا دانلود گزارش استفاده کنید.";
+        banner.className = "text-xs sm:text-sm py-2.5 px-4 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-medium";
+      }
+    };
+
+    // ساخت متن گزارش استاندارد دانش‌آموز
+    function buildStudentReportText(rec) {
+      if (!rec) return "";
+      const keyParts = rec.answers.map((ans, idx) => {
+        const lbl = ans >= 0 ? OPT_LABELS[ans] : "بی‌پاسخ";
+        return `${toFaDigits(idx + 1)}:${lbl}`;
+      });
+      return [
+        "گزارش آزمون پودمان ۲ دانش فنی پایه مکانیک خودرو",
+        "هنرستان فن‌آوران خیرآباد (ایمنی و بهداشت کاربردی)",
+        "----------------------------------------",
+        `نام و نام خانوادگی: ${rec.studentName}`,
+        `کلاس: ${toFaDigits(rec.studentClass)}`,
+        `تاریخ و ساعت: ${rec.submittedAtText}`,
+        `نمره نهایی: ${toFaDigits(rec.score)} از ۱۵`,
+        `پاسخ صحیح: ${toFaDigits(rec.correctCount)} | غلط: ${toFaDigits(rec.wrongCount)} | بی‌پاسخ: ${toFaDigits(rec.unansweredCount)}`,
+        "----------------------------------------",
+        "کلید پاسخ‌های انتخاب‌شده:",
+        keyParts.join(" | ")
+      ].join("\n");
+    }
+
+    // کپی متن نتیجه در کلیپ‌بورد
+    window.copyResultText = function() {
+      const text = buildStudentReportText(lastSubmittedRecord);
+      if (!text) return;
+
+      const showCopied = () => {
+        const fb = document.getElementById('copyFeedbackBanner');
+        fb.textContent = "متن نتیجه با موفقیت کپی شد ✓ اکنون می‌توانید آن را برای دبیر ارسال کنید.";
+        fb.classList.remove('hidden');
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied();
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    };
+
+    // دانلود فایل گزارش TXT
+    window.downloadResultTxt = function() {
+      if (!lastSubmittedRecord) return;
+      const text = buildStudentReportText(lastSubmittedRecord);
+      const blob = new Blob(["\uFEFF" + text], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeName = (lastSubmittedRecord.studentName || 'student').replace(/\s+/g, '_');
+      a.download = `result_podman2_${lastSubmittedRecord.studentClass}_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    // ==================== پنل مدیریت دبیر ====================
+    window.openTeacherLogin = function() {
+      document.getElementById('teacherPasswordInput').value = '';
+      document.getElementById('teacherLoginError').classList.add('hidden');
+      document.getElementById('teacherLoginModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacherPasswordInput').focus(), 100);
+    };
+
+    window.verifyTeacherPassword = function() {
+      const val = document.getElementById('teacherPasswordInput').value.trim();
+      if (val === TEACHER_PASSWORD) {
+        closeModal('teacherLoginModal');
+        showView('teacherView');
+        refreshTeacherDashboard();
+      } else {
+        document.getElementById('teacherLoginError').classList.remove('hidden');
+      }
+    };
+
+    function refreshTeacherDashboard() {
+      allSubmissionsCache = loadSubmissions();
+      renderTeacherDashboard();
+    }
+
+    // حذف یک رکورد از پنل دبیر
+    window.deleteSubmission = function(docId) {
+      const updated = loadSubmissions().filter(item => item.id !== docId);
+      allSubmissionsCache = updated;
+      saveSubmissions(updated);
+      renderTeacherDashboard();
+    };
+
+    function renderTeacherDashboard() {
+      // محاسبه آمار
+      const total = allSubmissionsCache.length;
+      const sumAll = allSubmissionsCache.reduce((s, x) => s + (x.score || 0), 0);
+      const list101 = allSubmissionsCache.filter(x => x.studentClass === "101");
+      const list102 = allSubmissionsCache.filter(x => x.studentClass === "102");
+      const avg101 = list101.length ? (list101.reduce((s, x) => s + (x.score || 0), 0) / list101.length).toFixed(1) : "0";
+      const avg102 = list102.length ? (list102.reduce((s, x) => s + (x.score || 0), 0) / list102.length).toFixed(1) : "0";
+
+      document.getElementById('statTotal').textContent = toFaDigits(total);
+      document.getElementById('statAvgAll').textContent = toFaDigits(total ? (sumAll / total).toFixed(1) : "0");
+      document.getElementById('statAvg101').textContent = toFaDigits(avg101);
+      document.getElementById('statCount101').textContent = `${toFaDigits(list101.length)} نفر`;
+      document.getElementById('statAvg102').textContent = toFaDigits(avg102);
+      document.getElementById('statCount102').textContent = `${toFaDigits(list102.length)} نفر`;
+
+      // فیلتر جدول
+      const filtered = currentFilter === 'all'
+        ? allSubmissionsCache
+        : allSubmissionsCache.filter(x => x.studentClass === currentFilter);
+
+      const tbody = document.getElementById('submissionsTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">هنوز هیچ آزمونی برای این فیلتر ثبت نشده است.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((row, i) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">${toFaDigits(i + 1)}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${row.studentName || '-'}</td>
+          <td class="py-3 px-4 text-center">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${row.studentClass === '101' ? 'bg-blue-100 text-blue-800' : 'bg-indigo-100 text-indigo-800'}">
+              ${toFaDigits(row.studentClass)}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-center font-black text-base ${row.score >= 10 ? 'text-emerald-700' : 'text-rose-600'}">
+            ${toFaDigits(row.score)}
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${row.submittedAtText || '-'}</td>
+          <td class="py-3 px-4 text-center">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="window.openDetailModal('${row.id}')" class="px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">
+                جزئیات پاسخ‌ها
+              </button>
+              <button onclick="window.deleteSubmission('${row.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition" title="حذف این رکورد">
+                حذف
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // نمایش ریز پاسخ‌های دانش‌آموز
+    window.openDetailModal = function(docId) {
+      const row = allSubmissionsCache.find(x => x.id === docId);
+      if (!row) return;
+      document.getElementById('detailModalTitle').textContent = `پاسخنامه: ${row.studentName}`;
+      document.getElementById('detailModalSub').textContent = `کلاس ${toFaDigits(row.studentClass)} | نمره: ${toFaDigits(row.score)} از ۱۵ | ${row.submittedAtText || ''}`;
+
+      const questions = QUESTION_BANK[row.studentClass] || [];
+      const body = document.getElementById('detailModalBody');
+      body.innerHTML = questions.map((q, idx) => {
+        const chosen = row.answers ? row.answers[idx] : -1;
+        const isCorrect = chosen === q.answer;
+        const chosenText = chosen >= 0 ? `${OPT_LABELS[chosen]}) ${q.options[chosen]}` : "بی‌پاسخ";
+        const correctText = `${OPT_LABELS[q.answer]}) ${q.options[q.answer]}`;
+        return `
+          <div class="p-3.5 rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}">
+            <div class="font-bold text-slate-800 mb-1.5">${toFaDigits(idx + 1)}. ${q.q}</div>
+            <div class="text-xs flex flex-wrap gap-x-4 gap-y-1">
+              <span class="${isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">
+                پاسخ دانش‌آموز: ${chosenText} ${isCorrect ? '✓' : '✕'}
+              </span>
+              ${!isCorrect ? `<span class="text-slate-600">پاسخ صحیح: <strong>${correctText}</strong></span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    };
+
+    // خروجی CSV سازگار با اکسل فارسی (با UTF-8 BOM)
+    window.exportToCSV = function() {
+      const filtered = currentFilter === 'all'
+        ? allSubmissionsCache
+        : allSubmissionsCache.filter(x => x.studentClass === currentFilter);
+      if (!filtered.length) return;
+
+      const headers = ["ردیف", "نام و نام خانوادگی", "کلاس", "نمره از 15", "صحیح", "غلط", "بی پاسخ", "تاریخ و ساعت"];
+      for (let i = 1; i <= 15; i++) headers.push(`سوال ${i}`);
+
+      const rows = filtered.map((r, idx) => {
+        const base = [
+          idx + 1,
+          `"${(r.studentName || '').replace(/"/g, '""')}"`,
+          r.studentClass,
+          r.score,
+          r.correctCount,
+          r.wrongCount,
+          r.unansweredCount,
+          `"${(r.submittedAtText || '').replace(/"/g, '""')}"`
+        ];
+        for (let i = 0; i < 15; i++) {
+          const ans = r.answers ? r.answers[i] : -1;
+          base.push(ans >= 0 ? OPT_LABELS[ans] : "-");
+        }
+        return base.join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `azmoon_podman2_${currentFilter}_${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    window.resetToHome = function() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      document.getElementById('startExamForm').reset();
+      showView('loginView');
+    };
+  </script>
+</body>
+</html>
